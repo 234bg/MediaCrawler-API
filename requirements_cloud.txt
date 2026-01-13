@@ -1,0 +1,33 @@
+# MediaCrawler 云部署依赖 (精简版)
+# 移除了可能导致部署问题的包，如opencv-python
+
+# 核心依赖
+httpx==0.28.1
+Pillow==9.5.0
+playwright==1.45.0
+tenacity==8.2.2
+typer>=0.12.3
+
+# 数据库相关
+redis~=4.6.0
+pydantic==2.5.2
+aiofiles~=23.2.1
+
+# Web框架
+fastapi==0.110.2
+uvicorn==0.29.0
+
+# 工具库
+python-dotenv==1.0.1
+jieba==0.42.1
+wordcloud==1.9.3
+matplotlib==3.9.0
+requests==2.32.3
+parsel==1.9.1
+pyexecjs==1.5.1
+pandas==2.2.3
+aiosqlite==0.21.0
+pyhumps==3.8.0
+
+# 云部署必需
+gunicorn==21.2.0

@@ -1,0 +1,73 @@
+# Railway 部署配置
+# 这个文件告诉 Railway 如何部署你的应用
+
+# 应用名称
+name: mediacrawler-api
+
+# 运行时环境
+runtime: docker
+
+# 构建配置
+build:
+  dockerfile: Dockerfile.cloud
+  ignorePatterns:
+    - __pycache__
+    - "*.pyc"
+    - "*.pyo"
+    - "*.pyd"
+    - ".git"
+    - ".gitignore"
+    - ".github"
+    - "venv"
+    - ".venv"
+    - "node_modules"
+    - "data"
+    - "cache"
+    - "browser_data"
+    - "*.log"
+    - "*.mp4"
+    - "*.avi"
+    - "*.mov"
+    - "*.mkv"
+    - "*.jpg"
+    - "*.jpeg"
+    - "*.png"
+    - "*.gif"
+    - "*.bmp"
+    - "docs"
+    - "tests"
+    - "*.md"
+    - "deploy_*.bat"
+    - "deploy_*.sh"
+    - "start_*.bat"
+    - "start_*.sh"
+    - "test_*.py"
+    - ".env*"
+    - "*.bak"
+    - "*.backup"
+    - "*.old"
+    - "*.zip"
+    - "*.tar.gz"
+    - "*.rar"
+
+# 环境变量
+env:
+  - name: PYTHONPATH
+    value: /app
+  - name: PYTHONUNBUFFERED
+    value: "1"
+  - name: PLAYWRIGHT_BROWSERS_PATH
+    value: /app/.cache/playwright
+
+# 端口配置
+port: 8000
+
+# 健康检查
+healthcheck:
+  path: /api/health
+  interval: 30s
+  timeout: 10s
+
+# 启动命令 (Railway 会自动从 Dockerfile 使用 CMD)
+# 如果需要自定义，可以取消注释下面的行
+# startCommand: python -m uvicorn api.main:app --host 0.0.0.0 --port $PORT
